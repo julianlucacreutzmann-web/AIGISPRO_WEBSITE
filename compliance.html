@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de" class="site-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rechtssicherheit in der Ära der KI. § 203 StGB, DSGVO und technisch-organisatorische Maßnahmen für Anwälte und Steuerberater." />
+  <title>Rechtssicherheit & Compliance – AIGIS PRO</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Rechtssicherheit & Compliance – AIGIS PRO" />
+  <meta property="og:description" content="Rechtssicherheit in der Ära der KI. § 203 StGB, DSGVO und technisch-organisatorische Maßnahmen für Anwälte und Steuerberater." />
+  <meta property="og:image" content="https://www.aigispro.de/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://www.aigispro.de/compliance.html" />
+  <meta property="og:site_name" content="AIGIS PRO" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .compliance-page { font-family: 'Geist Sans', 'Inter', system-ui, sans-serif; background: var(--brand-dark); color: var(--brand-muted); }
+    .compliance-hero {
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 1.5rem 5rem;
+      background: var(--brand-dark);
+      overflow: hidden;
+    }
+    .compliance-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10L15 25v20c0 20 15 35 45 48 30-13 45-28 45-48V25L60 10z' fill='none' stroke='%2300EDFF' stroke-width='0.4' opacity='0.08'/%3E%3C/svg%3E") center/280px repeat;
+      pointer-events: none;
+    }
+    .compliance-hero .container { position: relative; z-index: 1; text-align: center; }
+    .compliance-hero h1 {
+      font-family: 'Geist Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--hero-text);
+      margin: 0 0 1.25rem 0;
+    }
+    .compliance-hero .lead {
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--hero-text-muted);
+      max-width: 54rem;
+      margin: 0 auto;
+    }
+    .compliance-deep-dive {
+      padding: 5rem 0;
+      background: var(--brand-dark);
+    }
+    .compliance-deep-dive .split-section { align-items: stretch; }
+    .comparison-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #ffffff10;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .comparison-option {
+      padding: 1.5rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .comparison-option.active {
+      background: rgba(0,237,255,0.06);
+      border-bottom-color: var(--aigis-blue-icon);
+    }
+    .comparison-option:first-child { border-right: 1px solid #ffffff08; }
+    .comparison-option h4 { font-size: 0.9375rem; font-weight: 600; color: var(--hero-text); margin: 0 0 0.5rem 0; }
+    .comparison-option p { font-size: 0.8125rem; color: var(--hero-text-muted); margin: 0; }
+    .comparison-visual {
+      padding: 2rem;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .comparison-visual--normal { background: rgba(239,68,68,0.08); border-top: 1px solid #ffffff08; }
+    .comparison-visual--aigis { background: rgba(16,185,129,0.08); border-top: 1px solid #ffffff08; }
+    .comparison-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--hero-text-muted);
+      min-width: 0;
+    }
+    .comparison-flow span { flex-shrink: 0; }
+    .comparison-flow--risk { color: #f87171; }
+    .comparison-flow--safe { color: var(--hero-success); }
+    .pillar-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pillar-card {
+      background: rgba(10,10,11,0.8);
+      border: 1px solid #ffffff10;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .pillar-card:hover {
+      border-color: rgba(0,237,255,0.2);
+      box-shadow: 0 0 30px rgba(0,237,255,0.06);
+    }
+    .pillar-card__icon {
+      width: 48px;
+      height: 48px;
+      color: var(--aigis-blue-icon);
+      margin-bottom: 1rem;
+    }
+    .pillar-card__icon--mandant { color: #38bdf8; }
+    .pillar-card__icon--privacy { color: #22d3ee; }
+    .pillar-card__icon--sovereignty { color: #34d399; }
+    .pillar-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--hero-text); margin: 0 0 0.5rem 0; }
+    .pillar-card .pillar-focus { font-size: 0.875rem; font-weight: 600; color: var(--aigis-blue-icon); margin: 0 0 0.75rem 0; }
+    .pillar-card p { font-size: 0.9375rem; line-height: 1.6; color: var(--hero-text-muted); margin: 0; }
+    .compliance-download {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--brand-dark) 0%, #08090c 100%);
+    }
+    .compliance-download .card {
+      background: var(--brand-card);
+      border: 1px solid #ffffff10;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .compliance-download .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: rgba(0,71,255,0.3);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,237,255,0.4);
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 0 40px rgba(0,71,255,0.25);
+      transition: all 0.3s;
+    }
+    .compliance-download .btn-download:hover {
+      background: rgba(0,71,255,0.4);
+      box-shadow: 0 0 50px rgba(0,71,255,0.35), 0 0 28px rgba(0, 237, 255, 0.2);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="compliance-page">
+  <header class="site-header site-header--dark" id="header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-link logo-link--dark">
+        <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="eager" decoding="async" fetchpriority="high" />
+      </a>
+      <nav class="nav-links nav-links--center">
+        <a href="index.html#prozess">Prozess</a>
+        <a href="compliance.html">Compliance</a>
+        <a href="technology.html">Technologie</a>
+        <a href="pricing.html">Preise</a>
+      </nav>
+      <a href="pricing.html" class="btn btn-outline btn-outline--dark">Download</a>
+      <button class="menu-toggle menu-toggle--dark" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <span class="burger-icon" aria-hidden="true">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav mobile-nav--dark" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__links">
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="technology.html" class="mobile-nav__link">Technologie</a>
+      <a href="compliance.html" class="mobile-nav__link">Compliance</a>
+      <a href="pricing.html" class="mobile-nav__link">Preise</a>
+    </div>
+    <div class="mobile-nav__footer">
+      <a href="pricing.html" class="mobile-nav__cta">Jetzt AIGIS PRO laden</a>
+      <div class="mobile-nav__legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="warum-datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="compliance-hero">
+      <div class="container">
+        <h1>Rechtssicherheit in der Ära der KI</h1>
+        <p class="lead">§ 203 StGB verpflichtet zur absoluten Verschwiegenheit – Mandantendaten an KI-Provider zu senden riskiert Bußgelder und Zulassungsverlust. AIGIS PRO löst diesen Konflikt technisch und rechtssicher.</p>
+      </div>
+    </section>
+
+    <section class="compliance-deep-dive" id="deep-dive">
+      <div class="container">
+        <div class="split-section">
+          <div class="split-content">
+            <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); margin: 0 0 1.5rem 0;">Normal vs. AIGIS PRO</h2>
+            <div class="comparison-toggle" id="comparisonToggle">
+              <div class="comparison-option active" data-mode="normal">
+                <h4>Normale KI-Nutzung</h4>
+                <p>Daten gehen direkt an das LLM</p>
+              </div>
+              <div class="comparison-option" data-mode="aigis">
+                <h4>AIGIS PRO Nutzung</h4>
+                <p>Daten werden lokal geschwärzt</p>
+              </div>
+            </div>
+            <div class="comparison-visual comparison-visual--normal" id="comparisonVisual">
+              <div class="comparison-flow comparison-flow--risk">
+                <span>Ihr Text</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span>LLM (US-Server)</span>
+              </div>
+            </div>
+          </div>
+          <div class="split-visual">
+            <h3 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 600; color: var(--hero-text); margin: 0 0 1rem 0;">Technisch-organisatorische Maßnahmen (TOMs)</h3>
+            <p style="color: var(--hero-text-muted); font-size: 0.9375rem; line-height: 1.7; margin: 0 0 1rem 0;">AIGIS PRO automatisiert zentrale TOMs, die die DSGVO und Aufsichtsbehörden fordern:</p>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--hero-text-muted); font-size: 0.9375rem; line-height: 1.8;">
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;"><span style="color: var(--aigis-blue-icon);">✓</span> Pseudonymisierung vor Verarbeitung durch Dritte</li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;"><span style="color: var(--aigis-blue-icon);">✓</span> Datenminimierung – nur Platzhalter verlassen den Rechner</li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;"><span style="color: var(--aigis-blue-icon);">✓</span> Verschlüsselung der lokalen Datenbank</li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;"><span style="color: var(--aigis-blue-icon);">✓</span> Nachweisbarkeit durch Audit-Reports</li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--aigis-blue-icon);">✓</span> Kein Training mit Ihren Daten durch KI-Anbieter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--brand-dark); padding: 5rem 0;">
+      <div class="container">
+        <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); text-align: center; margin: 0 0 3rem 0;">Die 3 Säulen der Sicherheit</h2>
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <svg class="pillar-card__icon pillar-card__icon--mandant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9.5 12.5l2 2 3.5-3.5"/>
+            </svg>
+            <h3>Mandantenschutz</h3>
+            <p class="pillar-focus">§ 203 StGB</p>
+            <p>Keine Preisgabe von Privatgeheimnissen gegenüber Dritten (KI-Providern). Sensible Mandantendaten werden vor dem Versand automatisch redigiert.</p>
+          </article>
+          <article class="pillar-card">
+            <svg class="pillar-card__icon pillar-card__icon--privacy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 5h18"/>
+              <path d="M7 5v5a5 5 0 0010 0V5"/>
+              <path d="M12 13v4"/>
+              <path d="M8.5 17h7"/>
+            </svg>
+            <h3>Datenschutz</h3>
+            <p class="pillar-focus">DSGVO</p>
+            <p>Vollständige PII-Redaktion (Personenbezogene Informationen) vor dem Internet-Transit. Nur anonymisierte Platzhalter erreichen die KI.</p>
+          </article>
+          <article class="pillar-card">
+            <svg class="pillar-card__icon pillar-card__icon--sovereignty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="14" rx="2"/>
+              <path d="M8 21h8"/>
+              <path d="M10 18v3M14 18v3"/>
+            </svg>
+            <h3>Datensouveränität</h3>
+            <p class="pillar-focus">Lokale Kontrolle</p>
+            <p>Verschlüsselte lokale Datenbank. Kein Training Ihrer Daten durch KI-Anbieter. Sie behalten die volle Kontrolle über Ihre Inhalte.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--brand-dark); padding: 5rem 0; border-top: 1px solid #ffffff08;">
+      <div class="container">
+        <div class="split-section" style="align-items: center;">
+          <div class="split-content">
+            <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); margin: 0 0 1rem 0;">Revisionssichere Dokumentation</h2>
+            <p style="color: var(--hero-text-muted); font-size: 1rem; line-height: 1.7; margin: 0 0 1rem 0;">AIGIS PRO erstellt für jede Sitzung einen PDF-Report, der lückenlos dokumentiert, welche Datenkategorien erkannt und anonymisiert wurden – Personen, IBAN, Steuer-ID, Firmen und mehr.</p>
+            <p style="color: var(--hero-text-muted); font-size: 1rem; line-height: 1.7; margin: 0; font-weight: 600; color: var(--aigis-blue-icon);">Die Lebensversicherung für jeden Compliance-Officer.</p>
+          </div>
+          <div class="split-visual">
+            <div style="background: rgba(10,10,11,0.8); border: 1px solid rgba(0,237,255,0.2); border-radius: 16px; padding: 1.5rem; box-shadow: 0 0 30px rgba(0,71,255,0.08);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--aigis-blue-icon)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+                <span style="font-size: 0.875rem; font-weight: 600; color: var(--aigis-blue-icon);">Compliance Report</span>
+              </div>
+              <div style="font-size: 0.75rem; font-family: ui-monospace, monospace; color: rgba(255,255,255,0.7);">
+                <div style="margin-bottom: 0.25rem;">Erkannt: PERSON_1, IBAN_1, TAX_ID_1</div>
+                <div style="margin-bottom: 0.25rem;">Status: Anonymisiert</div>
+                <div style="color: var(--hero-success);">§ 203 StGB konform</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compliance-download" id="download">
+      <div class="container">
+        <div class="section-header" style="text-align: center;">
+          <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); margin-bottom: 0.75rem;">Für IT-Leiter &amp; Compliance-Verantwortliche</h2>
+          <p class="lead" style="color: var(--hero-text-muted); margin-bottom: 2rem;">Technische Details, Architektur und rechtliche Einordnung – zum Download.</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 2.5rem;">
+          <p style="color: var(--hero-text-muted); margin: 0 0 1.5rem 0;">Laden Sie das Compliance-Whitepaper oder das Produktdatenblatt herunter.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <a href="#" class="btn-download">Compliance-Whitepaper (PDF)</a>
+            <a href="#" class="btn-download">Produktdatenblatt (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col footer-col-brand">
+          <a href="index.html" class="logo-link">
+            <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="lazy" decoding="async" />
+          </a>
+          <p class="footer-tagline">Sichere KI für Berufsgeheimnisträger. Ihre Daten bleiben bei Ihnen.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Produkt</h3>
+          <ul>
+            <li><a href="technology.html">Technologie</a></li>
+            <li><a href="pricing.html">Preise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Rechtliches</h3>
+          <ul>
+            <li><a href="compliance.html">Compliance</a></li>
+            <li><a href="warum-datenschutz.html">Datenschutz</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-contact">
+          <h3>Kontakt</h3>
+          <a href="mailto:kontakt@aigis.pro" class="footer-email">kontakt@aigis.pro</a>
+          <a href="mailto:support@aigis.pro" class="footer-btn-support">Support</a>
+        </div>
+        <span class="footer-copy">© 2026 AIGIS PRO</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function() {
+      const toggle = document.getElementById('comparisonToggle');
+      const visual = document.getElementById('comparisonVisual');
+      if (!toggle || !visual) return;
+
+      const normalHtml = '<div class="comparison-flow comparison-flow--risk"><span>Ihr Text</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>LLM (US-Server)</span></div>';
+      const aigisHtml = '<div class="comparison-flow comparison-flow--safe"><span>Ihr Text</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>Lokale Schwärzung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>LLM (nur Platzhalter)</span></div>';
+
+      toggle.querySelectorAll('.comparison-option').forEach(function(opt) {
+        opt.addEventListener('click', function() {
+          toggle.querySelectorAll('.comparison-option').forEach(function(o) { o.classList.remove('active'); });
+          opt.classList.add('active');
+          const mode = opt.dataset.mode;
+          visual.className = 'comparison-visual comparison-visual--' + (mode === 'aigis' ? 'aigis' : 'normal');
+          visual.innerHTML = mode === 'aigis' ? aigisHtml : normalHtml;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

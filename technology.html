@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de" class="site-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Die Technik hinter AIGIS PRO: NER, Pattern Matching, OCR, Verschlüsselung. Technische Details für IT-Verantwortliche." />
+  <title>Technologie – AIGIS PRO</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Technologie – AIGIS PRO" />
+  <meta property="og:description" content="Die Technik hinter AIGIS PRO: NER, Pattern Matching, OCR, Verschlüsselung. Technische Details für IT-Verantwortliche." />
+  <meta property="og:image" content="https://www.aigispro.de/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://www.aigispro.de/technology.html" />
+  <meta property="og:site_name" content="AIGIS PRO" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tech-page { font-family: 'Geist Sans', 'Inter', system-ui, sans-serif; background: var(--brand-dark); color: var(--brand-muted); }
+    .tech-mono { font-family: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace; }
+
+    /* Hero mit animiertem Grid */
+    .tech-hero {
+      position: relative;
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 1.5rem 5rem;
+      background: var(--brand-dark);
+      overflow: hidden;
+    }
+    .tech-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,237,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,237,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPulse 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .tech-hero .container { position: relative; z-index: 1; text-align: center; }
+    .tech-hero h1 {
+      font-family: 'Geist Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      line-height: 1.1;
+      color: var(--hero-text);
+      margin: 0 0 1rem 0;
+    }
+    .tech-hero__subline {
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--hero-text-muted);
+      margin: 0 auto;
+      max-width: 42rem;
+    }
+
+    /* NLP Feature Grid */
+    .tech-nlp {
+      padding: 5rem 0;
+      background: var(--brand-dark);
+    }
+    .tech-feature-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) { .tech-feature-grid { grid-template-columns: repeat(3, 1fr); } }
+    .tech-feature-card {
+      background: rgba(10,10,11,0.8);
+      border: 1px solid #ffffff10;
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tech-feature-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px -1px auto -1px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(0,237,255,0.1), rgba(0,237,255,0.7), rgba(0,237,255,0.1));
+      opacity: 0.7;
+    }
+    .tech-feature-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tech-feature-card:nth-child(1) { transition-delay: 0.1s; }
+    .tech-feature-card:nth-child(2) { transition-delay: 0.2s; }
+    .tech-feature-card:nth-child(3) { transition-delay: 0.3s; }
+    .tech-feature-card:hover {
+      border-color: rgba(0,237,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px rgba(0,237,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .tech-feature-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,237,255,0.28);
+      background: rgba(0,237,255,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--aigis-blue-icon);
+      margin-bottom: 0.25rem;
+    }
+    .tech-feature-card__icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    .tech-feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--aigis-blue-icon);
+      margin: 0;
+    }
+    .tech-feature-card p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--hero-text-muted);
+      margin: 0;
+    }
+    .tech-feature-card .tech-mono {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid #ffffff10;
+    }
+    .tech-feature-card--pattern .tech-feature-card__icon {
+      border-color: rgba(0,71,255,0.35);
+      background: rgba(0,71,255,0.14);
+      color: #7da7ff;
+    }
+    .tech-feature-card--blacklist .tech-feature-card__icon {
+      border-color: rgba(16,185,129,0.35);
+      background: rgba(16,185,129,0.14);
+      color: #86efac;
+    }
+
+    /* File & OCR Showcase */
+    .tech-files {
+      padding: 5rem 0;
+      background: var(--brand-dark);
+      border-top: 1px solid #ffffff08;
+    }
+    .tech-file-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .tech-file-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #ffffff10;
+      border-radius: 12px;
+      color: var(--hero-text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .tech-file-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tech-file-item:nth-child(1) { transition-delay: 0.05s; }
+    .tech-file-item:nth-child(2) { transition-delay: 0.1s; }
+    .tech-file-item:nth-child(3) { transition-delay: 0.15s; }
+    .tech-file-item:nth-child(4) { transition-delay: 0.2s; }
+    .tech-file-item:nth-child(5) { transition-delay: 0.25s; }
+    .tech-file-item:nth-child(6) { transition-delay: 0.3s; }
+    .tech-file-item:hover {
+      border-color: rgba(0,237,255,0.3);
+      color: var(--aigis-blue-icon);
+    }
+    .tech-file-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--aigis-blue-icon);
+      flex-shrink: 0;
+    }
+    .tech-file-item img.tech-file-icon {
+      width: 40px;
+      height: 40px;
+      max-width: 40px;
+      max-height: 40px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      mix-blend-mode: multiply;
+      flex-shrink: 0;
+    }
+    .tech-file-icon--brand {
+      color: inherit;
+    }
+
+    /* Security Spec Table */
+    .tech-spec {
+      padding: 5rem 0;
+      background: var(--brand-dark);
+    }
+    .tech-spec-table {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      border: 1px solid #ffffff10;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tech-spec-table th,
+    .tech-spec-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #ffffff08;
+    }
+    .tech-spec-table tr:last-child td { border-bottom: none; }
+    .tech-spec-table th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.3);
+    }
+    .tech-spec-table td:first-child {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--hero-text);
+      width: 1%;
+      white-space: nowrap;
+    }
+    .tech-spec-table td:nth-child(2) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      color: var(--aigis-blue-icon);
+      width: 1%;
+      white-space: nowrap;
+    }
+    .tech-spec-table td:nth-child(3) {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--hero-text-muted);
+    }
+
+    /* Model Cards mit Beschreibung */
+    .tech-models {
+      padding: 5rem 0;
+      background: var(--brand-dark);
+      border-top: 1px solid #ffffff08;
+    }
+    .tech-model-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .tech-model-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    }
+    .tech-model-card {
+      min-width: 0;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid #ffffff10;
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .tech-model-card:hover {
+      border-color: rgba(0,102,255,0.25);
+      box-shadow: 0 0 24px rgba(0,102,255,0.06);
+    }
+    .tech-model-card__name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--hero-text);
+      margin: 0 0 0.5rem 0;
+    }
+    .tech-model-card__desc {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--hero-text-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="tech-page">
+  <header class="site-header site-header--dark" id="header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-link logo-link--dark">
+        <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="eager" decoding="async" fetchpriority="high" />
+      </a>
+      <nav class="nav-links nav-links--center">
+        <a href="index.html#prozess">Prozess</a>
+        <a href="compliance.html">Compliance</a>
+        <a href="technology.html">Technologie</a>
+        <a href="pricing.html">Preise</a>
+      </nav>
+      <a href="pricing.html" class="btn btn-outline btn-outline--dark">Download</a>
+      <button class="menu-toggle menu-toggle--dark" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <span class="burger-icon" aria-hidden="true">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav mobile-nav--dark" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__links">
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="technology.html" class="mobile-nav__link">Technologie</a>
+      <a href="compliance.html" class="mobile-nav__link">Compliance</a>
+      <a href="pricing.html" class="mobile-nav__link">Preise</a>
+    </div>
+    <div class="mobile-nav__footer">
+      <a href="pricing.html" class="mobile-nav__cta">Jetzt AIGIS PRO laden</a>
+      <div class="mobile-nav__legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="warum-datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tech-hero">
+      <div class="container">
+        <h1>Die Technik hinter dem Schutz</h1>
+        <p class="tech-hero__subline">NER, Pattern Matching, OCR und Verschlüsselung – so sorgt AIGIS PRO dafür, dass sensible Daten die KI nie im Klartext erreichen.</p>
+      </div>
+    </section>
+
+    <section class="tech-nlp" id="nlp">
+      <div class="container">
+        <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); text-align: center; margin: 0 0 3rem 0;">NLP &amp; Erkennung</h2>
+        <div class="tech-feature-grid" id="featureGrid">
+          <article class="tech-feature-card tech-feature-card--ner">
+            <span class="tech-feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="8" r="3"></circle>
+                <circle cx="16" cy="8" r="3"></circle>
+                <path d="M3 19c0-2.8 2.2-5 5-5M16 14c2.8 0 5 2.2 5 5M8 19h8"></path>
+              </svg>
+            </span>
+            <h3>Named Entity Recognition (NER)</h3>
+            <p>Einsatz von optimierten spaCy-Modellen für die präzise Erkennung von Personen, Organisationen und Orten im deutschen Sprachraum.</p>
+            <span class="tech-mono">spaCy · de_core_news_lg</span>
+          </article>
+          <article class="tech-feature-card tech-feature-card--pattern">
+            <span class="tech-feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7h12M4 12h8M4 17h10"></path>
+                <path d="M18 8l2 2-5 5-2 .5.5-2z"></path>
+              </svg>
+            </span>
+            <h3>Pattern Matching</h3>
+            <p>Erkennung komplexer Strukturen: IBAN, BIC, Steuer-IDs, Kreditkarten, Euro-Beträge und branchenspezifische Muster.</p>
+            <span class="tech-mono">Presidio · Regex-Engine</span>
+          </article>
+          <article class="tech-feature-card tech-feature-card--blacklist">
+            <span class="tech-feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l8 4v5c0 5-3.2 8.2-8 9-4.8-.8-8-4-8-9V7l8-4z"></path>
+                <path d="M9 12h6"></path>
+              </svg>
+            </span>
+            <h3>Custom Blacklists</h3>
+            <p>Nutzerdefinierte Schwärzung projektspezifischer Begriffe. Ihre Blacklist wird vor dem Versand an die KI angewendet.</p>
+            <span class="tech-mono">User-defined · Per-Session</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-files" id="files">
+      <div class="container">
+        <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); text-align: center; margin: 0 0 3rem 0;">File &amp; OCR Support</h2>
+        <div class="tech-file-grid" id="fileGrid">
+          <div class="tech-file-item tech-file-item--pdf">
+            <img src="assets/Logos File Support/PDF.png" alt="PDF" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            PDF
+          </div>
+          <div class="tech-file-item tech-file-item--word">
+            <img src="assets/Logos File Support/Word.png" alt="Word" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            Word
+          </div>
+          <div class="tech-file-item tech-file-item--excel">
+            <img src="assets/Logos File Support/Excel.png" alt="Excel" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            Excel
+          </div>
+          <div class="tech-file-item tech-file-item--powerpoint">
+            <img src="assets/Logos File Support/PPT.png" alt="PowerPoint" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            PowerPoint
+          </div>
+          <div class="tech-file-item">
+            <img src="assets/Logos File Support/JPEG_PNG.png" alt="JPG / PNG" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            JPG / PNG
+          </div>
+          <div class="tech-file-item">
+            <img src="assets/Logos File Support/OCR.png" alt="OCR" class="tech-file-icon" width="40" height="40" loading="lazy" />
+            OCR
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-spec" id="spec">
+      <div class="container">
+        <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); text-align: center; margin: 0 0 3rem 0;">Security Specs</h2>
+        <table class="tech-spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Umsetzung</th>
+              <th>Beschreibung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Verschlüsselung</td>
+              <td>AES-256 lokal</td>
+              <td>Sensible Daten auf Ihrem Gerät werden mit dem branchenüblichen Standard AES-256 verschlüsselt – dem gleichen Niveau, das Behörden und Finanzinstitute einsetzen. Der Schlüssel verbleibt bei Ihnen; AIGIS PRO speichert keine Daten unverschlüsselt und gewährleistet so maximale Vertraulichkeit.</td>
+            </tr>
+            <tr>
+              <td>Datenstandort</td>
+              <td>100% On-Device</td>
+              <td>Die vollständige Anonymisierung erfolgt ausschließlich auf Ihrem Endgerät. Keine Klardaten – weder Mandantenbezug noch vertrauliche Inhalte – werden an externe Server oder Cloud-Dienste übertragen. Nur der bereits redigierte Text verlässt Ihr System und erfüllt höchste Anforderungen an Datenhoheit.</td>
+            </tr>
+            <tr>
+              <td>API-Routing</td>
+              <td>TLS 1.3</td>
+              <td>Die Übertragung an KI-Modelle erfolgt ausschließlich über TLS 1.3 – den aktuellen Verschlüsselungsstandard für sichere Kommunikation. Inhalte sind unterwegs weder einsehbar noch manipulierbar und entsprechen dem Schutzlevel etablierter Branchenlösungen.</td>
+            </tr>
+            <tr>
+              <td>Anonymisierung</td>
+              <td>Pre-Send Redaction</td>
+              <td>Vor dem Versand erkennt AIGIS PRO automatisch Personen, Kontodaten, Steuer-IDs und konfigurierbare Begriffe und ersetzt sie durch platzhalterbasierte Repräsentationen. Die KI verarbeitet ausschließlich anonymisierte Eingaben; die Rückführung in den Originalkontext erfolgt lokal bei Ihnen.</td>
+            </tr>
+            <tr>
+              <td>Audit-Trail</td>
+              <td>PDF per Session</td>
+              <td>Pro Sitzung steht ein PDF-Compliance-Report zur Verfügung, der erkannte und redigierte Datenkategorien dokumentiert. Damit erfüllen Sie Nachweispflichten gegenüber Revision, Aufsicht und Mandanten in standardisierter, revisionssicherer Form.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tech-models" id="models">
+      <div class="container">
+        <h2 style="font-family: 'Geist Sans', 'Inter', sans-serif; font-weight: 700; color: var(--hero-text); text-align: center; margin: 0 0 3rem 0;">Modell-Integrationen</h2>
+        <div class="tech-model-grid">
+          <div class="tech-model-card">
+            <h3 class="tech-model-card__name">OpenAI – GPT-Modelle</h3>
+            <p class="tech-model-card__desc">OpenAI entwickelt die GPT-Modelle als generalistische Sprach- und Multimodalmodelle. Sie eignen sich besonders für vielseitige Wissensarbeit, Content-Erstellung, Programmierung, Datenanalyse sowie komplexe reasoning-basierte Aufgaben in vielen Fachbereichen.</p>
+          </div>
+          <div class="tech-model-card">
+            <h3 class="tech-model-card__name">Anthropic – Claude-Modelle</h3>
+            <p class="tech-model-card__desc">Anthropic entwickelt mit Claude eine Modellreihe mit starkem Fokus auf Sicherheit, Nachvollziehbarkeit und sehr große Kontextfenster. Die Modelle eignen sich besonders für die strukturierte Analyse umfangreicher Dokumente, regulatorische oder juristische Inhalte sowie Aufgaben mit hohem Konsistenz- und Präzisionsanspruch.</p>
+          </div>
+          <div class="tech-model-card">
+            <h3 class="tech-model-card__name">Google – Gemini-Modelle</h3>
+            <p class="tech-model-card__desc">Google entwickelt Gemini als multimodale Modellfamilie innerhalb seiner KI- und Cloud-Infrastruktur. Die Modelle eignen sich besonders für Anwendungen mit starker Integration in Unternehmens- und Suchdaten, für multimodale Verarbeitung (Text, Bild, Code etc.) sowie für wissensbasierte Assistenzsysteme.</p>
+          </div>
+          <div class="tech-model-card">
+            <h3 class="tech-model-card__name">Mistral AI – Mistral-Modelle</h3>
+            <p class="tech-model-card__desc">Mistral AI entwickelt effiziente, leistungsfähige Sprachmodelle mit Fokus auf Offenheit, Anpassbarkeit und Kosten-Performance. Die Modelle eignen sich besonders für Unternehmensanwendungen, lokale oder datenschutzsensible Deployments sowie skalierbare Produktionsumgebungen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col footer-col-brand">
+          <a href="index.html" class="logo-link">
+            <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="lazy" decoding="async" />
+          </a>
+          <p class="footer-tagline">Sichere KI für Berufsgeheimnisträger. Ihre Daten bleiben bei Ihnen.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Produkt</h3>
+          <ul>
+            <li><a href="technology.html">Technologie</a></li>
+            <li><a href="pricing.html">Preise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Rechtliches</h3>
+          <ul>
+            <li><a href="compliance.html">Compliance</a></li>
+            <li><a href="warum-datenschutz.html">Datenschutz</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-contact">
+          <h3>Kontakt</h3>
+          <a href="mailto:kontakt@aigis.pro" class="footer-email">kontakt@aigis.pro</a>
+          <a href="mailto:support@aigis.pro" class="footer-btn-support">Support</a>
+        </div>
+        <span class="footer-copy">© 2026 AIGIS PRO</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function() {
+      const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var cards = entry.target.querySelectorAll('.tech-feature-card');
+            var items = entry.target.querySelectorAll('.tech-file-item');
+            [].forEach.call(cards, function(el) { el.classList.add('is-visible'); });
+            [].forEach.call(items, function(el) { el.classList.add('is-visible'); });
+          }
+        });
+      }, observerOptions);
+
+      var featureGrid = document.getElementById('featureGrid');
+      var fileGrid = document.getElementById('fileGrid');
+      if (featureGrid) observer.observe(featureGrid);
+      if (fileGrid) observer.observe(fileGrid);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de" class="site-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AIGIS PRO Preise – Einfache Preise für komplexe Sicherheit. Professional, Kanzlei/Team und Enterprise für Kanzleien und Unternehmen." />
+  <title>Preise – AIGIS PRO</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Preise – AIGIS PRO" />
+  <meta property="og:description" content="AIGIS PRO Preise – Einfache Preise für komplexe Sicherheit. Professional, Kanzlei/Team und Enterprise für Kanzleien und Unternehmen." />
+  <meta property="og:image" content="https://www.aigispro.de/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://www.aigispro.de/pricing.html" />
+  <meta property="og:site_name" content="AIGIS PRO" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pricing-page { font-family: 'Geist Sans', 'Inter', system-ui, sans-serif; background: var(--brand-dark); color: var(--brand-muted); }
+
+    /* Hero */
+    .pricing-hero {
+      padding: 8rem 1.5rem 4rem;
+      background: var(--brand-dark);
+      text-align: center;
+    }
+    .pricing-hero h1 {
+      font-family: 'Geist Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--hero-text);
+      margin: 0 0 0.75rem 0;
+    }
+    .pricing-hero .subline {
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--hero-text-muted);
+      margin: 0 auto;
+      max-width: 40rem;
+    }
+
+    /* Monthly/Yearly Toggle */
+    .pricing-toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid #ffffff10;
+      border-radius: 9999px;
+      padding: 4px;
+    }
+    .pricing-toggle-option {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--hero-text-muted);
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pricing-toggle-option.active {
+      background: rgba(0,237,255,0.15);
+      color: var(--aigis-blue);
+    }
+    .pricing-toggle-option {
+      position: relative;
+    }
+    .pricing-toggle-badge {
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.625rem;
+      font-weight: 700;
+      background: var(--hero-success);
+      color: #000;
+      border-radius: 9999px;
+      vertical-align: middle;
+    }
+
+    /* Pricing Cards – breiter Container, damit Bullets einzeilig bleiben */
+    .pricing-cards-section {
+      padding: 0 0 4rem;
+      background: var(--brand-dark);
+    }
+    .pricing-cards-section .container {
+      max-width: 1400px;
+    }
+    .pricing-cards {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .pricing-cards { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+    }
+    @media (min-width: 1400px) {
+      .pricing-cards { grid-template-columns: repeat(3, minmax(440px, 1fr)); }
+    }
+    .pricing-card-new {
+      min-width: 0;
+      background: rgba(10,10,11,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #ffffff10;
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pricing-card-new.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pricing-card-new:nth-child(1) { transition-delay: 0.1s; }
+    .pricing-card-new:nth-child(2) { transition-delay: 0.2s; }
+    .pricing-card-new:nth-child(3) { transition-delay: 0.3s; }
+    .pricing-card-new--highlight {
+      border-color: rgba(0,237,255,0.3);
+      box-shadow: 0 0 50px rgba(0,237,255,0.12);
+    }
+    .pricing-card-new--available {
+      border-color: rgba(16,185,129,0.5);
+      box-shadow: 0 0 50px rgba(16,185,129,0.14);
+    }
+    .pricing-card-new--highlight::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0,71,255,0.4), rgba(0,237,255,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .pricing-card-badge {
+      position: absolute;
+      top: -0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--aigis-navy), var(--aigis-blue));
+      color: white;
+      border-radius: 9999px;
+    }
+    .pricing-card-badge--available {
+      background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(52,211,153,0.95));
+      color: #02150d;
+    }
+    .pricing-card-badge--soon {
+      background: linear-gradient(135deg, rgba(217,119,6,0.95), rgba(251,191,36,0.95));
+      color: #231300;
+    }
+    .pricing-card-new h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--hero-text);
+      margin: 0 0 0.25rem 0;
+    }
+    .pricing-card-new .pricing-focus {
+      font-size: 0.875rem;
+      color: var(--hero-text-muted);
+      margin: 0 0 1.25rem 0;
+    }
+    .pricing-card-new .pricing-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--hero-text);
+      margin: 0 0 1.5rem 0;
+    }
+    .pricing-card-new .pricing-amount span {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--hero-text-muted);
+    }
+    .pricing-card-new ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem 0;
+    }
+    .pricing-card-new li {
+      padding: 0.375rem 0;
+      font-size: 0.9375rem;
+      color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .pricing-card-new li::before {
+      content: '✓';
+      color: var(--hero-success);
+      font-weight: 700;
+    }
+    @media (max-width: 480px) {
+      .pricing-card-new li { white-space: normal; }
+    }
+    .pricing-card-new .btn-pricing {
+      display: block;
+      width: 100%;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pricing-card-new .btn-pricing--secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #ffffff20;
+      color: var(--hero-text);
+    }
+    .pricing-card-new .btn-pricing--secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #ffffff30;
+      box-shadow: 0 0 24px rgba(0, 237, 255, 0.2);
+    }
+    .pricing-card-new .btn-pricing--primary {
+      background: var(--aigis-blue);
+      color: #000;
+      box-shadow: 0 0 30px rgba(0,237,255,0.4);
+      animation: btnPulse 2.5s ease-in-out infinite;
+    }
+    .pricing-card-new .btn-pricing--primary:hover {
+      box-shadow: 0 0 45px rgba(0,237,255,0.5), 0 0 28px rgba(0, 237, 255, 0.25);
+      transform: translateY(-2px);
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,237,255,0.4); }
+      50% { box-shadow: 0 0 40px rgba(0,237,255,0.55); }
+    }
+
+    /* Trust Section */
+    .pricing-trust {
+      padding: 3rem 1.5rem;
+      background: var(--brand-dark);
+      border-top: 1px solid #ffffff08;
+    }
+    .pricing-trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+    }
+    .pricing-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--hero-text-muted);
+      font-size: 0.9375rem;
+    }
+    .pricing-trust-item svg {
+      width: 24px;
+      height: 24px;
+      color: var(--aigis-blue-icon);
+      flex-shrink: 0;
+    }
+
+    /* Risk-Relation Section */
+    .pricing-risk {
+      padding: 3rem 1.5rem;
+      background: var(--brand-dark);
+      border-top: 1px solid #ffffff08;
+    }
+    .pricing-risk-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pricing-risk h3 {
+      font-family: 'Geist Sans', 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--hero-text);
+      margin: 0 0 0.75rem 0;
+    }
+    .pricing-risk p {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--hero-text-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="pricing-page">
+  <header class="site-header site-header--dark" id="header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-link logo-link--dark">
+        <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="eager" decoding="async" fetchpriority="high" />
+      </a>
+      <nav class="nav-links nav-links--center">
+        <a href="index.html#prozess">Prozess</a>
+        <a href="compliance.html">Compliance</a>
+        <a href="technology.html">Technologie</a>
+        <a href="pricing.html">Preise</a>
+      </nav>
+      <a href="pricing.html" class="btn btn-outline btn-outline--dark">Download</a>
+      <button class="menu-toggle menu-toggle--dark" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <span class="burger-icon" aria-hidden="true">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav mobile-nav--dark" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__links">
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="technology.html" class="mobile-nav__link">Technologie</a>
+      <a href="compliance.html" class="mobile-nav__link">Compliance</a>
+      <a href="pricing.html" class="mobile-nav__link">Preise</a>
+    </div>
+    <div class="mobile-nav__footer">
+      <a href="pricing.html" class="mobile-nav__cta">Jetzt AIGIS PRO laden</a>
+      <div class="mobile-nav__legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="warum-datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="pricing-hero">
+      <div class="container">
+        <h1>Einfache Preise für komplexe Sicherheit</h1>
+        <p class="subline">Wählen Sie den passenden Schutz für Ihre Kanzlei oder Ihr Unternehmen.</p>
+
+        <div class="pricing-toggle-wrap">
+          <div class="pricing-toggle">
+            <span class="pricing-toggle-option active" id="optMonthly">Monatlich</span>
+            <span class="pricing-toggle-option" id="optYearly">
+              Jährlich
+              <span class="pricing-toggle-badge">20% Ersparnis</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-cards-section">
+      <div class="container">
+        <div class="pricing-cards" id="pricingCards">
+          <article class="pricing-card-new pricing-card-new--available">
+            <span class="pricing-card-badge pricing-card-badge--available">Jetzt verfügbar</span>
+            <h3>Professional</h3>
+            <p class="pricing-focus">Einzelpersonen &amp; kleine Büros</p>
+            <div class="pricing-amount" data-monthly="€39" data-yearly="€31,20" data-monthly-suffix="/ Nutzer / Mo." data-yearly-suffix="/ Nutzer / Mo. (jährl. Abo)">€39 <span>/ Nutzer / Mo.</span></div>
+            <ul>
+              <li>Alle 4 KI-Modelle (ChatGPT, Claude, Gemini, Mistral)</li>
+              <li>7-Stufen-Anonymisierung</li>
+              <li>PDF-Audit-Berichte</li>
+              <li>Dokument-Upload + OCR</li>
+              <li>Sofort einsatzbereit</li>
+            </ul>
+            <a href="pricing.html" class="btn-pricing btn-pricing--primary">Jetzt starten</a>
+          </article>
+
+          <article class="pricing-card-new pricing-card-new--highlight">
+            <span class="pricing-card-badge pricing-card-badge--soon">In Kürze</span>
+            <h3>Kanzlei / Team</h3>
+            <p class="pricing-focus">10-100 Nutzer</p>
+            <div class="pricing-amount" data-monthly="€59" data-yearly="€47,20" data-monthly-suffix="/ Nutzer / Mo." data-yearly-suffix="/ Nutzer / Mo. (jährl. Abo)">€59 <span>/ Nutzer / Mo.</span></div>
+            <ul>
+              <li>Admin-Dashboard</li>
+              <li>Gruppen-Policies</li>
+              <li>SSO-Anbindung</li>
+              <li>Priorisierter Support</li>
+              <li>Alles aus Professional</li>
+            </ul>
+            <a href="index.html#demo" class="btn-pricing btn-pricing--secondary">Vormerken</a>
+          </article>
+
+          <article class="pricing-card-new">
+            <h3>Enterprise</h3>
+            <p class="pricing-focus">Großkanzleien &amp; Konzerne</p>
+            <div class="pricing-amount">Individuell</div>
+            <ul>
+              <li>On-Premise Gateway</li>
+              <li>Dedicated Success Manager</li>
+              <li>Custom SLA</li>
+              <li>API-Integration (Datev/RA-Micro)</li>
+              <li>BYOK-Modell</li>
+            </ul>
+            <a href="index.html#demo" class="btn-pricing btn-pricing--secondary">Kontakt aufnehmen</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-risk">
+      <div class="container">
+        <div class="pricing-risk-inner">
+          <h3>Was kostet eine Sicherheitslücke?</h3>
+          <p>Ein Bußgeld der Datenschutzbehörde oder ein Haftungsfall nach § 203 StGB kostet ein Vielfaches einer Jahreslizenz. AIGIS PRO ist keine Ausgabe, sondern eine Versicherung für Ihre digitale Transformation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-trust">
+      <div class="container">
+        <div class="pricing-trust-grid">
+          <div class="pricing-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Sichere Zahlung via Lemon Squeezy
+          </div>
+          <div class="pricing-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Sofort-Download nach Kauf
+          </div>
+          <div class="pricing-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            DSGVO-konforme Rechnung
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col footer-col-brand">
+          <a href="index.html" class="logo-link">
+            <img src="logo-light.svg" alt="AIGIS PRO" width="180" height="60" loading="lazy" decoding="async" />
+          </a>
+          <p class="footer-tagline">Sichere KI für Berufsgeheimnisträger. Ihre Daten bleiben bei Ihnen.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Produkt</h3>
+          <ul>
+            <li><a href="technology.html">Technologie</a></li>
+            <li><a href="pricing.html">Preise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Rechtliches</h3>
+          <ul>
+            <li><a href="compliance.html">Compliance</a></li>
+            <li><a href="warum-datenschutz.html">Datenschutz</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-contact">
+          <h3>Kontakt</h3>
+          <a href="mailto:kontakt@aigis.pro" class="footer-email">kontakt@aigis.pro</a>
+          <a href="mailto:support@aigis.pro" class="footer-btn-support">Support</a>
+        </div>
+        <span class="footer-copy">© 2026 AIGIS PRO</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function() {
+      var optMonthly = document.getElementById('optMonthly');
+      var optYearly = document.getElementById('optYearly');
+      var amountEls = document.querySelectorAll('.pricing-amount[data-monthly][data-yearly]');
+
+      function setYearly(active) {
+        if (optMonthly) optMonthly.classList.toggle('active', !active);
+        if (optYearly) optYearly.classList.toggle('active', active);
+        amountEls.forEach(function(el) {
+          var price = active ? el.dataset.yearly : el.dataset.monthly;
+          var suffix = (active ? el.dataset.yearlySuffix : el.dataset.monthlySuffix) || '';
+          el.innerHTML = price + ' <span>' + suffix + '</span>';
+        });
+      }
+
+      if (optMonthly) optMonthly.addEventListener('click', function() { setYearly(false); });
+      if (optYearly) optYearly.addEventListener('click', function() { setYearly(true); });
+
+      var cards = document.getElementById('pricingCards');
+      if (cards && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) {
+              cards.querySelectorAll('.pricing-card-new').forEach(function(c) { c.classList.add('is-visible'); });
+            }
+          });
+        }, { threshold: 0.1 });
+        obs.observe(cards);
+      } else if (cards) {
+        cards.querySelectorAll('.pricing-card-new').forEach(function(c) { c.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>
